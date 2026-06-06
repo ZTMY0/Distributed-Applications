@@ -1,0 +1,4 @@
+.audit.log
+.chaos_flags.json
+__pycache__/
+*.pyc

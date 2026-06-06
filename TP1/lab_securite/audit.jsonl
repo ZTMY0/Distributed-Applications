@@ -1,0 +1,7 @@
+{"timestamp": "2026-06-06T07:41:00Z", "user_id": "alice", "action": "read", "doc_id": "doc-42", "ip": "10.0.0.5", "success": true, "details": ""}
+{"timestamp": "2026-06-06T07:41:00Z", "user_id": "bob", "action": "delete", "doc_id": "doc-99", "ip": "10.0.0.12", "success": true, "details": ""}
+{"timestamp": "2026-06-06T07:41:00Z", "user_id": "eve", "action": "read", "doc_id": "doc-42", "ip": "10.0.0.99", "success": false, "details": "JWT invalide"}
+{"timestamp": "2026-06-06T07:41:20Z", "user_id": "anonymous", "action": "read", "doc_id": "-", "ip": "127.0.0.1", "success": false, "details": "Token manquant"}
+{"timestamp": "2026-06-06T07:41:20Z", "user_id": "unknown", "action": "read", "doc_id": "-", "ip": "127.0.0.1", "success": false, "details": "JWT invalide"}
+{"timestamp": "2026-06-06T07:41:20Z", "user_id": "unknown", "action": "read", "doc_id": "-", "ip": "127.0.0.1", "success": false, "details": "JWT invalide"}
+{"timestamp": "2026-06-06T07:41:20Z", "user_id": "admin", "action": "read", "doc_id": "2", "ip": "127.0.0.1", "success": true, "details": ""}

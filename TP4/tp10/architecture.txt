@@ -1,0 +1,32 @@
++------------------------------------------------------------------+
+|                    ARCHITECTURE TP10 — DocumentService            |
++------------------------------------------------------------------+
+
+  +-------------+         lookup("tp10.documents.service")         +-------------+
+  |   CLIENT    |  ----------------------------------------------> | NAME SERVER |
+  | client_docs |  <----------------------------------------------  |  (Pyro5)    |
+  +------+------+              retourne URI                        +------+------+
+         |                                                                |
+         |  Proxy(uri) — appels réseau transparents                       |
+         |  list_documents(token)                                         |
+         |  get_document_content(doc_id, token)                           |
+         v                                                                |
+  +-------------+         register(uri)                          +--------v--------+
+  |   PROXY     |  <------------------------------------------  |     DAEMON      |
+  |  (local)    |                                                 |  server_docs.py |
+  +-------------+                                                 +--------+--------+
+                                                                           |
+                                                                           v
+                                                                  +----------------+
+                                                                  | DocumentService|
+                                                                  |  @expose       |
+                                                                  |  - list_docs   |
+                                                                  |  - get_content |
+                                                                  |  _reload_index | (interne)
+                                                                  |  _get_stats    | (interne)
+                                                                  +----------------+
+
+Flux d'exécution :
+  1. python -m Pyro5.nameserver
+  2. python tp10/server_docs.py
+  3. python tp10/client_docs.py

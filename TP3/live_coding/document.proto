@@ -1,0 +1,13 @@
+// document.proto — Séance 7 live coding (Démo 3)
+syntax = "proto3";
+
+package demo;
+
+message Document {
+    int32  id             = 1;
+    string title          = 2;
+    string author         = 3;
+    repeated string tags  = 4;
+    string classification = 5;  // Ajouté en v2 — compatible avec v1
+    string priority       = 6;  // Champ optionnel pour test compatibilité
+}

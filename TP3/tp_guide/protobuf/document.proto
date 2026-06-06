@@ -1,0 +1,13 @@
+// TP 7.3 — Schéma Protobuf Document
+syntax = "proto3";
+
+package tp7;
+
+message Document {
+    int32  id             = 1;
+    string title          = 2;
+    string author         = 3;
+    repeated string tags  = 4;
+    string classification = 5;
+    string priority       = 6;  // Champ optionnel — test compatibilité arrière
+}
